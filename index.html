@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lost Dog – Bella</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    h2 { color: #333; }
+    p { font-size: 16px; }
+    button {
+      font-size: 18px;
+      padding: 15px 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:active { background: #218838; }
+  </style>
+</head>
+
+<body>
+
+<h2>🐶 LOST DOG INFORMATION</h2>
+
+<p><strong>Dog Name:</strong> Bella</p>
+<p><strong>Owner Name:</strong> Abhishek Raj</p>
+<p><strong>Phone Numbers:</strong><br>
+9599178255<br>
+9555805508
+</p>
+
+<p><strong>Address:</strong><br>
+Gali No 2, near Maskeen Property / Ruchi Halwai
+</p>
+
+<button onclick="shareLocation()">📍 I FOUND BELLA – SHARE MY LOCATION</button>
+
+<script>
+function shareLocation() {
+  if (!navigator.geolocation) {
+    alert("GPS not supported on this phone.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const mapLink = `https://maps.google.com/?q=${lat},${lon}`;
+      const message =
+        `I found Bella 🐶.\nHere is my location:\n${mapLink}`;
+
+      // WhatsApp
+      window.open(
+        `https://wa.me/919599178255?text=${encodeURIComponent(message)}`,
+        "_blank"
+      );
+
+      // SMS
+      window.location.href =
+        `sms:9599178255,9555805508?body=${encodeURIComponent(message)}`;
+    },
+    () => {
+      alert("Location permission denied.");
+    }
+  );
+}
+</script>
+
+</body>
+</html>
